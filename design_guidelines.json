@@ -1,0 +1,85 @@
+{
+  "theme": "LIGHT",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "emotional_tone": "Authority, precision, functional clarity, and high-stakes urgency.",
+  "typography": {
+    "heading_font": "Chivo",
+    "body_font": "IBM Plex Sans",
+    "mono_font": "JetBrains Mono",
+    "scale": {
+      "h1": "text-4xl sm:text-5xl tracking-tight font-black",
+      "h2": "text-2xl sm:text-3xl tracking-tight font-bold",
+      "h3": "text-xl sm:text-2xl tracking-tight font-semibold",
+      "h4": "text-lg font-bold",
+      "body": "text-sm sm:text-base leading-relaxed",
+      "mono": "text-xs tracking-tight",
+      "overline": "text-xs tracking-[0.2em] uppercase font-bold"
+    }
+  },
+  "colors": {
+    "background": "#FFFFFF",
+    "surface": "#F8FAFC",
+    "surface_secondary": "#F1F5F9",
+    "primary": "#E11D48",
+    "primary_hover": "#BE123C",
+    "text_main": "#0F172A",
+    "text_muted": "#64748B",
+    "border": "#E2E8F0",
+    "status": {
+      "critical": "#9F1239",
+      "warning": "#D97706",
+      "healthy": "#059669",
+      "info": "#2563EB"
+    }
+  },
+  "layout_spacing": {
+    "grid_strategy": "Control Room Mode: Dense, strict 12-column grid. gap-4 to gap-6.",
+    "container_padding": "p-6 or p-8 for main sections",
+    "optical_alignment": "Left-align paragraphs, data, and forms. Center only for empty states or specific metric lockups.",
+    "borders": "Expose the skeleton. Use border-collapse style layouts with border-r border-b on grid items instead of distinct floating cards.",
+    "corners": "Sharp edges or max rounded-sm (2px) to maintain a rigid, technical feel."
+  },
+  "components_strategy": {
+    "cards": "Go cardless. Use flat rectangular layouts with 1px border-slate-200 and no shadow. Title should use the overline typography scale.",
+    "buttons": "Flat, sharp corners. Primary buttons are bg-rose-600 text-white hover:bg-rose-700. Secondary are bg-transparent border border-slate-300 text-slate-900 hover:bg-slate-100.",
+    "tables": "Dense, striped rows (zebra striping) for data-heavy incident logs. Use Shadcn Table component. Text sizes must remain crisp (text-sm).",
+    "tabs": "Override Shadcn fixed height. Use sharp underline styles instead of pills. Active tab should have a strong 2px bottom border in Rose-600.",
+    "icons": "Use @phosphor-icons/react for dense dashboard UI. Solid for active states, regular for inactive."
+  },
+  "motion_accessibility": {
+    "hover_states": "Always explicit. hover:bg-slate-100 hover:text-slate-900.",
+    "transitions": "transition-colors duration-200 ease-in-out.",
+    "accessibility": "Minimum 4.5:1 contrast for text. Add aria-hidden to decorative icons. Use data-testid on all interactive elements."
+  },
+  "media_assets": {
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1576558656222-ba66febe3dec?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdCUyMHBvcnRyYWl0fGVufDB8fHx8MTc3NDU3ODgwMHww&ixlib=rb-4.1.0&q=85",
+        "description": "Avatar for Incident Commander / SRE Lead",
+        "category": "avatar"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1762522926157-bcc04bf0b10a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHw0fHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdCUyMHBvcnRyYWl0fGVufDB8fHx8MTc3NDU3ODgwMHww&ixlib=rb-4.1.0&q=85",
+        "description": "Avatar for Risk/Compliance Approver",
+        "category": "avatar"
+      }
+    ],
+    "logos": [
+      {
+        "url": "https://images.unsplash.com/photo-1693801873650-b1091c25abbf?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwxfHxiYW5rJTIwbG9nb3xlbnwwfHx8fDE3NzQ1Nzg4MDR8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Mock Partner/Bank Logo for topology or integration references",
+        "category": "partner_logo"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "CRITICAL: Use standard JavaScript (.js/.jsx) for all components. Do NOT use TypeScript (.tsx).",
+    "Install and use @phosphor-icons/react for all icons via: yarn add @phosphor-icons/react",
+    "Implement the 'Red Mantis' brand by using Rose-600 (Red) as the primary accent for critical alerts and CTAs, set against a stark white background and cool-grey UI elements (Swiss design style).",
+    "For the Topology/Blast-radius view: Build a structured, rigid UI. Use SVG or purely CSS-based absolute positioned nodes to map out the blast radius (e.g., node cards connected by SVGs).",
+    "Ensure the Copilot panel has a distinct visual surface (e.g., bg-slate-50) and a Monospace font applied to 'grounded AI explanations' or evidence blocks to differentiate from standard chat.",
+    "Implement the 'F-Pattern' layout: Key incident metrics at the top left, detailed evidence/logs down the main column, and the policy/approval action queue on the right sidebar.",
+    "Do NOT use thick rounded cards or heavy drop shadows. Rely on 1px borders (border-slate-200) and spacing for hierarchy to maintain the Banking-Grade, high-contrast, technical feel.",
+    "ALL interactive elements (buttons, tabs, inputs) MUST have descriptive 'data-testid' attributes."
+  ]
+}
