@@ -1,115 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Chivo:wght@400;500;600;700;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-body {
-    margin: 0;
-    font-family:
-        -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-        "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-        sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-}
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 347 77% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 347 77% 50%;
+    --radius: 0.125rem;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
 
-code {
-    font-family:
-        source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+    /* Red Mantis Custom Colors */
+    --rm-primary: #E11D48;
+    --rm-primary-hover: #BE123C;
+    --rm-background: #FFFFFF;
+    --rm-surface: #F8FAFC;
+    --rm-surface-secondary: #F1F5F9;
+    --rm-text-main: #0F172A;
+    --rm-text-muted: #64748B;
+    --rm-border: #E2E8F0;
+    --rm-critical: #9F1239;
+    --rm-warning: #D97706;
+    --rm-healthy: #059669;
+    --rm-info: #2563EB;
+  }
 }
 
 @layer base {
-    :root {
-        --background: 0 0% 100%;
-        --foreground: 0 0% 3.9%;
-        --card: 0 0% 100%;
-        --card-foreground: 0 0% 3.9%;
-        --popover: 0 0% 100%;
-        --popover-foreground: 0 0% 3.9%;
-        --primary: 0 0% 9%;
-        --primary-foreground: 0 0% 98%;
-        --secondary: 0 0% 96.1%;
-        --secondary-foreground: 0 0% 9%;
-        --muted: 0 0% 96.1%;
-        --muted-foreground: 0 0% 45.1%;
-        --accent: 0 0% 96.1%;
-        --accent-foreground: 0 0% 9%;
-        --destructive: 0 84.2% 60.2%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 89.8%;
-        --input: 0 0% 89.8%;
-        --ring: 0 0% 3.9%;
-        --chart-1: 12 76% 61%;
-        --chart-2: 173 58% 39%;
-        --chart-3: 197 37% 24%;
-        --chart-4: 43 74% 66%;
-        --chart-5: 27 87% 67%;
-        --radius: 0.5rem;
-    }
-    .dark {
-        --background: 0 0% 3.9%;
-        --foreground: 0 0% 98%;
-        --card: 0 0% 3.9%;
-        --card-foreground: 0 0% 98%;
-        --popover: 0 0% 3.9%;
-        --popover-foreground: 0 0% 98%;
-        --primary: 0 0% 98%;
-        --primary-foreground: 0 0% 9%;
-        --secondary: 0 0% 14.9%;
-        --secondary-foreground: 0 0% 98%;
-        --muted: 0 0% 14.9%;
-        --muted-foreground: 0 0% 63.9%;
-        --accent: 0 0% 14.9%;
-        --accent-foreground: 0 0% 98%;
-        --destructive: 0 62.8% 30.6%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 14.9%;
-        --input: 0 0% 14.9%;
-        --ring: 0 0% 83.1%;
-        --chart-1: 220 70% 50%;
-        --chart-2: 160 60% 45%;
-        --chart-3: 30 80% 55%;
-        --chart-4: 280 65% 60%;
-        --chart-5: 340 75% 55%;
-    }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Chivo', sans-serif;
+  }
+  code, pre, .mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
 }
 
-@layer base {
-    * {
-        @apply border-border;
-    }
-    body {
-        @apply bg-background text-foreground;
-    }
+/* Swiss Design Grid System */
+.control-room-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
 }
 
-@layer base {
-    [data-debug-wrapper="true"] {
-        display: contents !important;
-    }
+/* Flat Cardless Style */
+.panel {
+  @apply bg-white border border-slate-200 p-4;
+}
 
-    [data-debug-wrapper="true"] > * {
-        margin-left: inherit;
-        margin-right: inherit;
-        margin-top: inherit;
-        margin-bottom: inherit;
-        padding-left: inherit;
-        padding-right: inherit;
-        padding-top: inherit;
-        padding-bottom: inherit;
-        column-gap: inherit;
-        row-gap: inherit;
-        gap: inherit;
-        border-left-width: inherit;
-        border-right-width: inherit;
-        border-top-width: inherit;
-        border-bottom-width: inherit;
-        border-left-style: inherit;
-        border-right-style: inherit;
-        border-top-style: inherit;
-        border-bottom-style: inherit;
-        border-left-color: inherit;
-        border-right-color: inherit;
-        border-top-color: inherit;
-        border-bottom-color: inherit;
-    }
+.panel-header {
+  @apply text-xs tracking-[0.2em] uppercase font-bold text-slate-500 mb-3;
+}
+
+/* Status Indicators */
+.status-critical {
+  @apply bg-rose-900 text-white;
+}
+
+.status-high {
+  @apply bg-amber-600 text-white;
+}
+
+.status-medium {
+  @apply bg-amber-500 text-white;
+}
+
+.status-low {
+  @apply bg-slate-500 text-white;
+}
+
+.status-healthy {
+  @apply bg-emerald-600 text-white;
+}
+
+/* Dense Tables */
+.table-dense tbody tr {
+  @apply hover:bg-slate-50 transition-colors duration-200;
+}
+
+.table-dense td {
+  @apply py-2 px-3 text-sm;
+}
+
+/* Tab Underline Style */
+.tab-underline {
+  @apply border-b-2 border-transparent hover:border-slate-300 transition-colors duration-200;
+}
+
+.tab-underline-active {
+  @apply border-b-2 border-rose-600 text-slate-900 font-semibold;
+}
+
+/* Topology Node Styles */
+.topology-node {
+  @apply border border-slate-300 bg-white p-3 transition-all duration-200;
+}
+
+.topology-node:hover {
+  @apply border-rose-500 shadow-sm;
+}
+
+.topology-node-degraded {
+  @apply border-rose-500 bg-rose-50;
+}
+
+.topology-node-healthy {
+  @apply border-emerald-500 bg-emerald-50;
+}
+
+/* Copilot Chat Styles */
+.copilot-message {
+  @apply bg-slate-50 border border-slate-200 p-4 font-mono text-sm;
+}
+
+.copilot-user-message {
+  @apply bg-white border border-slate-200 p-4;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400;
+}
+
+/* Animation for loading states */
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s ease-in-out infinite;
+}
+
+/* Evidence Block Styling */
+.evidence-block {
+  @apply bg-slate-50 border-l-2 border-rose-600 pl-4 py-2 font-mono text-xs;
+}
+
+/* Action Badge */
+.action-badge {
+  @apply inline-flex items-center px-2 py-0.5 text-xs font-medium rounded-sm;
+}
+
+/* Data Test ID Wrapper */
+[data-debug-wrapper="true"] {
+  display: contents !important;
 }

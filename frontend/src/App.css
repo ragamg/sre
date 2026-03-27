@@ -1,34 +1,177 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* Red Mantis - Swiss Design System Overrides */
+
+/* Main Layout */
+.app-container {
+  @apply min-h-screen bg-white;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+.main-content {
+  @apply ml-0 lg:ml-64;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+/* Sidebar */
+.sidebar {
+  @apply fixed left-0 top-0 h-full w-64 bg-slate-900 text-white z-50;
 }
 
-.App-link {
-    color: #61dafb;
+.sidebar-nav-item {
+  @apply flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors duration-200;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.sidebar-nav-item-active {
+  @apply bg-slate-800 text-white border-l-2 border-rose-500;
+}
+
+/* Header */
+.app-header {
+  @apply sticky top-0 z-40 bg-white border-b border-slate-200 px-6 py-4;
+}
+
+/* Dashboard Cards */
+.stat-card {
+  @apply bg-white border border-slate-200 p-4;
+}
+
+.stat-card-value {
+  @apply text-3xl font-black text-slate-900;
+  font-family: 'Chivo', sans-serif;
+}
+
+.stat-card-label {
+  @apply text-xs tracking-[0.2em] uppercase font-bold text-slate-500;
+}
+
+/* Incident Cards */
+.incident-card {
+  @apply bg-white border border-slate-200 p-4 hover:border-rose-300 transition-colors duration-200 cursor-pointer;
+}
+
+.incident-severity-badge {
+  @apply inline-flex items-center px-2 py-0.5 text-xs font-bold uppercase tracking-wider;
+}
+
+/* Buttons - Swiss Style */
+.btn-primary {
+  @apply bg-rose-600 text-white px-4 py-2 text-sm font-semibold hover:bg-rose-700 transition-colors duration-200;
+}
+
+.btn-secondary {
+  @apply bg-transparent border border-slate-300 text-slate-900 px-4 py-2 text-sm font-semibold hover:bg-slate-100 transition-colors duration-200;
+}
+
+.btn-danger {
+  @apply bg-rose-900 text-white px-4 py-2 text-sm font-semibold hover:bg-rose-950 transition-colors duration-200;
+}
+
+/* Form Inputs */
+.input-field {
+  @apply w-full border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-rose-500 focus:ring-1 focus:ring-rose-500 transition-colors duration-200;
+}
+
+/* Timeline */
+.timeline-item {
+  @apply relative pl-6 pb-4 border-l border-slate-200;
+}
+
+.timeline-dot {
+  @apply absolute left-0 w-3 h-3 -translate-x-1.5 rounded-full bg-slate-400;
+}
+
+.timeline-dot-active {
+  @apply bg-rose-600;
+}
+
+/* Modal / Dialog */
+.modal-overlay {
+  @apply fixed inset-0 bg-black/50 z-50;
+}
+
+.modal-content {
+  @apply bg-white border border-slate-200 p-6 max-w-lg w-full;
+}
+
+/* Tables */
+.data-table {
+  @apply w-full text-sm;
+}
+
+.data-table thead th {
+  @apply text-left py-3 px-4 bg-slate-50 text-xs uppercase tracking-wider font-bold text-slate-500 border-b border-slate-200;
+}
+
+.data-table tbody td {
+  @apply py-3 px-4 border-b border-slate-100;
+}
+
+.data-table tbody tr:hover {
+  @apply bg-slate-50;
+}
+
+/* Tabs */
+.tabs-list {
+  @apply flex border-b border-slate-200;
+}
+
+.tab-trigger {
+  @apply px-4 py-2 text-sm font-medium text-slate-600 border-b-2 border-transparent hover:text-slate-900 hover:border-slate-300 transition-all duration-200;
+}
+
+.tab-trigger-active {
+  @apply text-slate-900 border-rose-600;
+}
+
+/* Dropdown */
+.dropdown-content {
+  @apply bg-white border border-slate-200 shadow-lg py-1 z-50;
+}
+
+.dropdown-item {
+  @apply px-4 py-2 text-sm text-slate-700 hover:bg-slate-100 cursor-pointer transition-colors duration-200;
+}
+
+/* Toast */
+.toast {
+  @apply bg-white border border-slate-200 p-4 shadow-lg;
+}
+
+.toast-success {
+  @apply border-l-4 border-l-emerald-600;
+}
+
+.toast-error {
+  @apply border-l-4 border-l-rose-600;
+}
+
+/* Loading Skeleton */
+.skeleton {
+  @apply bg-slate-200 animate-pulse;
+}
+
+/* Progress Bar */
+.progress-bar {
+  @apply h-1 bg-slate-200 overflow-hidden;
+}
+
+.progress-bar-fill {
+  @apply h-full bg-rose-600 transition-all duration-500;
+}
+
+/* Badge Variants */
+.badge-outline {
+  @apply border border-current bg-transparent;
+}
+
+/* Responsive Mobile Menu */
+@media (max-width: 1023px) {
+  .sidebar {
+    @apply -translate-x-full;
+  }
+  
+  .sidebar-open {
+    @apply translate-x-0;
+  }
+  
+  .main-content {
+    @apply ml-0;
+  }
 }
